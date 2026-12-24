@@ -1,25 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="paper">
 <head>
   <meta name="google-site-verification" content="a1H8hEVuFDk0GzIOFgfNGZhgK3HIQHz1RR1Ht68Whpk" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Praduman Supanekar (Pradyumna Supnekar) — AI & Systems Builder</title>
-  <meta name="description" content="Praduman Supanekar (Pradyumna Supnekar) — AI and systems builder from Karad, Maharashtra, India. Open-source developer of CiteVault, GhostDive, edgeproof, pocket-pdf, and pocket-swarm.">
+  <title>Praduman Supanekar — Systems & AI Builder</title>
+  <meta name="description" content="Praduman Supanekar (Pradyumna Supnekar) — AI and systems builder from Karad, Maharashtra, India. Creator of CiteVault, GhostDive, edgeproof, pocket-pdf, and pocket-swarm.">
   <meta name="author" content="Praduman Supanekar">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://praduman-supanekar.github.io/">
 
   <meta property="og:type" content="profile">
-  <meta property="og:title" content="Praduman Supanekar — AI & Systems Builder">
-  <meta property="og:description" content="Open-source AI agents, guardrails, eval engines, and Rust/Python/TypeScript tooling by Praduman Supanekar.">
+  <meta property="og:title" content="Praduman Supanekar — Systems & AI Builder">
+  <meta property="og:description" content="Handcrafted open-source AI agents, citation guardrails, evaluation engines, and Rust/Python/TypeScript tools.">
   <meta property="og:url" content="https://praduman-supanekar.github.io/">
 
   <meta name="twitter:card" content="summary">
   <meta name="twitter:site" content="@praduman_dev">
   <meta name="twitter:creator" content="@praduman_dev">
-  <meta name="twitter:title" content="Praduman Supanekar — AI & Systems Builder">
-  <meta name="twitter:description" content="Open-source AI agents, guardrails, eval engines, and Rust/Python/TypeScript tooling.">
+  <meta name="twitter:title" content="Praduman Supanekar — Systems & AI Builder">
+  <meta name="twitter:description" content="Open-source AI agents, guardrails, eval engines, and Rust/Python/TypeScript tools.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <script type="application/ld+json">
   {
@@ -59,171 +63,379 @@
 
   <style>
     :root {
-      --bg: #0c0c0e;
-      --card: #151519;
-      --border: #27272d;
-      --fg: #f4f4f6;
-      --muted: #9a9aa6;
-      --accent: #ffffff;
+      --bg: #f6f4ee;
+      --ink: #181715;
+      --muted: #6e6a61;
+      --hairline: rgba(24, 23, 21, 0.13);
+      --accent: #b8442a;
+      --soft: rgba(24, 23, 21, 0.035);
     }
+    [data-theme="ink"] {
+      --bg: #111110;
+      --ink: #eceae4;
+      --muted: #8a867c;
+      --hairline: rgba(236, 234, 228, 0.13);
+      --accent: #df6d52;
+      --soft: rgba(236, 234, 228, 0.04);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
     body {
       background: var(--bg);
-      color: var(--fg);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
-      line-height: 1.65;
-      padding: 48px 20px 72px;
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      transition: background 0.25s ease, color 0.25s ease;
+      background-image: radial-gradient(var(--hairline) 0.7px, transparent 0.7px);
+      background-size: 28px 28px;
     }
-    .wrap { max-width: 760px; margin: 0 auto; }
-    .eyebrow {
-      font-size: 12px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+
+    .page {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 36px 22px 84px;
+    }
+
+    /* Top human bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 24px;
+      margin-bottom: 52px;
+      border-bottom: 1px solid var(--hairline);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
       color: var(--muted);
-      margin-bottom: 12px;
+      letter-spacing: 0.02em;
     }
-    h1 {
-      font-size: clamp(32px, 6vw, 48px);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-      margin-bottom: 16px;
+    .loc {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
-    .lead {
-      font-size: 18px;
-      color: #d2d2db;
-      margin-bottom: 24px;
-      max-width: 640px;
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+      animation: pulse 2.8s ease-in-out infinite;
     }
-    .links {
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.82); }
+    }
+    .theme-btn {
+      background: none;
+      border: 1px solid var(--hairline);
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .theme-btn:hover { color: var(--ink); border-color: var(--ink); }
+
+    /* Hero */
+    .hero { margin-bottom: 56px; }
+    .hero h1 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(44px, 9vw, 64px);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .intro {
+      font-size: 16px;
+      color: var(--ink);
+      opacity: 0.88;
+      max-width: 560px;
+      margin-bottom: 26px;
+    }
+    .intro em {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-size: 19px;
+      letter-spacing: 0.01em;
+    }
+
+    /* Editorial underline links */
+    .social-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 48px;
+      gap: 22px;
+      font-size: 14px;
     }
-    .btn {
-      display: inline-block;
-      padding: 10px 16px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--fg);
+    .social-row a {
+      color: var(--ink);
       text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
-      transition: border-color 0.15s, background 0.15s;
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 2px;
+      transition: border-color 0.15s, color 0.15s;
     }
-    .btn:hover { border-color: var(--accent); background: #1e1e24; }
-    .btn.primary { background: var(--accent); color: #0c0c0e; border-color: var(--accent); }
-    .btn.primary:hover { background: #e2e2e8; }
-    h2 {
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
+    .social-row a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .social-row a span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
       color: var(--muted);
-      margin: 40px 0 18px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
+      margin-left: 3px;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      text-decoration: none;
-      color: inherit;
-      display: block;
-      transition: border-color 0.15s, transform 0.15s;
-    }
-    .card:hover { border-color: #555564; transform: translateY(-2px); }
-    .card-top {
+
+    /* Section labels */
+    .sec-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 8px;
+      margin: 56px 0 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--hairline);
     }
-    .card h3 { font-size: 18px; font-weight: 600; color: var(--accent); }
-    .tag { font-size: 12px; color: var(--muted); font-family: monospace; }
-    .card p { font-size: 14px; color: #bdbdc8; }
-    .about-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px;
-      font-size: 15px;
-      color: #c8c8d4;
-    }
-    .about-box p + p { margin-top: 12px; }
-    footer {
-      margin-top: 56px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
+    .sec-head h2 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
       color: var(--muted);
+    }
+    .sec-head span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Handcrafted Index Ledger (no generic cards) */
+    .ledger { list-style: none; }
+    .ledger:hover .row { opacity: 0.48; }
+    .ledger .row:hover { opacity: 1; }
+
+    .row {
+      border-bottom: 1px solid var(--hairline);
+      transition: opacity 0.2s ease, background 0.2s ease;
+    }
+    .row a {
+      display: grid;
+      grid-template-columns: 34px 1fr auto;
+      gap: 12px;
+      padding: 18px 6px;
+      text-decoration: none;
+      color: inherit;
+      align-items: baseline;
+    }
+    .row a:hover { background: var(--soft); }
+    .num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .proj-title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 25px;
+      line-height: 1.15;
+      font-weight: 400;
+      margin-bottom: 4px;
+    }
+    .proj-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      max-width: 440px;
+    }
+    .meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+    .arrow {
+      display: inline-block;
+      margin-left: 6px;
+      color: var(--accent);
+      transition: transform 0.18s ease;
+    }
+    .row a:hover .arrow { transform: translate(2px, -2px); }
+
+    /* Now / Notes prose */
+    .prose {
+      font-size: 15px;
+      color: var(--ink);
+      opacity: 0.88;
+      max-width: 580px;
+    }
+    .prose p + p { margin-top: 14px; }
+    .note-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--accent);
+      margin-right: 6px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 72px;
+      padding-top: 22px;
+      border-top: 1px solid var(--hairline);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 540px) {
+      .page { padding: 24px 18px 64px; }
+      .topbar { margin-bottom: 36px; }
+      .row a { grid-template-columns: 26px 1fr; gap: 6px 10px; }
+      .meta { grid-column: 2; text-align: left; margin-top: 4px; }
     }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <div class="eyebrow">Karad, Maharashtra, India · Open Source Builder</div>
-    <h1>Praduman Supanekar</h1>
-    <p class="lead">
-      AI and systems software builder (also known as <strong>Pradyumna Supnekar</strong>) shipping verifiable open-source tools across autonomous agents, citation guardrails, evaluation engines, and Rust/Python/TypeScript utilities.
-    </p>
+  <main class="page">
+    <header class="topbar">
+      <div class="loc">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Karad, IN · 17.28°N</span>
+        <span id="clock"></span>
+      </div>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch theme">Ink</button>
+    </header>
 
-    <nav class="links" aria-label="Official Profiles">
-      <a class="btn primary" href="https://github.com/praduman-supanekar" rel="me">GitHub</a>
-      <a class="btn" href="https://x.com/praduman_dev" rel="me">X (@praduman_dev)</a>
-      <a class="btn" href="https://www.linkedin.com/in/praduman-supanekar-625a99408" rel="me">LinkedIn</a>
-    </nav>
-
-    <h2>Selected Open-Source Projects</h2>
-    <section class="grid">
-      <a class="card" href="https://github.com/praduman-supanekar/CiteVault">
-        <div class="card-top"><h3>CiteVault</h3><span class="tag">v1.0.0 · 36/36 tests</span></div>
-        <p>Citation-grounded verification engine with Unicode/Marathi tokenization, source manager API, and CI eval scorecard.</p>
-      </a>
-      <a class="card" href="https://github.com/praduman-supanekar/GhostDive">
-        <div class="card-top"><h3>GhostDive</h3><span class="tag">Rust + Android · 140/140 tests</span></div>
-        <p>Autonomous vision-action agent spanning Android (v5.8.0) and headless Core-Rust desktop automation (v6.0.0).</p>
-      </a>
-      <a class="card" href="https://github.com/praduman-supanekar/edgeproof">
-        <div class="card-top"><h3>edgeproof</h3><span class="tag">Z3 WASM · Verification</span></div>
-        <p>Lightweight formal verification and constraint-checking tooling running directly with Z3 WebAssembly.</p>
-      </a>
-      <a class="card" href="https://github.com/praduman-supanekar/pocket-pdf">
-        <div class="card-top"><h3>pocket-pdf</h3><span class="tag">v5.3.0 · Utility</span></div>
-        <p>Fast, low-footprint PDF processing and document generation utility built for constrained environments.</p>
-      </a>
-      <a class="card" href="https://github.com/praduman-supanekar/pocket-swarm">
-        <div class="card-top"><h3>pocket-swarm</h3><span class="tag">Multi-Agent · Systems</span></div>
-        <p>Compact multi-agent orchestration framework focused on low memory overhead and predictable execution.</p>
-      </a>
+    <section class="hero">
+      <h1>Praduman <em>Supanekar</em></h1>
+      <p class="intro">
+        I build small, verifiable open-source systems—<em>AI agents, citation guardrails, and Rust/Python tools</em>—and share what actually runs, breaks, or passes tests. Also written as <strong>Pradyumna Supnekar</strong>.
+      </p>
+      <nav class="social-row" aria-label="Links">
+        <a href="https://github.com/praduman-supanekar" rel="me">GitHub <span>↗</span></a>
+        <a href="https://x.com/praduman_dev" rel="me">X / @praduman_dev <span>↗</span></a>
+        <a href="https://www.linkedin.com/in/praduman-supanekar-625a99408" rel="me">LinkedIn <span>↗</span></a>
+      </nav>
     </section>
 
-    <h2>Background</h2>
-    <section class="about-box">
+    <div class="sec-head">
+      <h2>Selected Work</h2>
+      <span>2025 — 2026</span>
+    </div>
+
+    <ul class="ledger">
+      <li class="row">
+        <a href="https://github.com/praduman-supanekar/CiteVault">
+          <span class="num">01</span>
+          <div>
+            <div class="proj-title">CiteVault</div>
+            <p class="proj-desc">Citation-grounded verification engine with Unicode &amp; Marathi tokenization, source manager API, and CI eval scorecard.</p>
+          </div>
+          <span class="meta">v1.0.0 · 36/36 tests<span class="arrow">↗</span></span>
+        </a>
+      </li>
+      <li class="row">
+        <a href="https://github.com/praduman-supanekar/GhostDive">
+          <span class="num">02</span>
+          <div>
+            <div class="proj-title">GhostDive</div>
+            <p class="proj-desc">Autonomous vision-action agent spanning Android (v5.8.0) and headless Core-Rust desktop automation (v6.0.0).</p>
+          </div>
+          <span class="meta">Rust + Android · 140/140<span class="arrow">↗</span></span>
+        </a>
+      </li>
+      <li class="row">
+        <a href="https://github.com/praduman-supanekar/edgeproof">
+          <span class="num">03</span>
+          <div>
+            <div class="proj-title">edgeproof</div>
+            <p class="proj-desc">Formal verification and constraint-checking tooling running directly on Z3 WebAssembly.</p>
+          </div>
+          <span class="meta">Z3 WASM<span class="arrow">↗</span></span>
+        </a>
+      </li>
+      <li class="row">
+        <a href="https://github.com/praduman-supanekar/pocket-pdf">
+          <span class="num">04</span>
+          <div>
+            <div class="proj-title">pocket-pdf</div>
+            <p class="proj-desc">Low-footprint PDF processing and document generation utility built for constrained environments.</p>
+          </div>
+          <span class="meta">v5.3.0<span class="arrow">↗</span></span>
+        </a>
+      </li>
+      <li class="row">
+        <a href="https://github.com/praduman-supanekar/pocket-swarm">
+          <span class="num">05</span>
+          <div>
+            <div class="proj-title">pocket-swarm</div>
+            <p class="proj-desc">Compact multi-agent orchestration focused on predictable execution and minimal memory overhead.</p>
+          </div>
+          <span class="meta">Multi-Agent<span class="arrow">↗</span></span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="sec-head">
+      <h2>Now</h2>
+      <span>Dec 2026</span>
+    </div>
+
+    <section class="prose">
       <p>
-        Currently pursuing a Diploma in Mechanical Engineering at <strong>Government Polytechnic, Karad</strong> (2024–2027) while independently building open-source AI infrastructure, evaluation harnesses, and developer tools.
+        <span class="note-tag">01.</span>
+        Studying Mechanical Engineering at <strong>Government Polytechnic, Karad</strong> (2024–2027) by day, and shipping open-source AI infrastructure and evaluation tooling in the evenings.
       </p>
       <p>
-        I focus on runnable code, automated test suites, and transparent benchmarks—separating headless CI results from real-hardware performance.
+        <span class="note-tag">02.</span>
+        I care about runnable code, automated tests, and honest numbers—keeping headless CI results strictly separate from real-hardware performance.
       </p>
     </section>
 
     <footer>
-      <span>© 2026 Praduman Supanekar (Pradyumna Supnekar)</span>
-      <span>github.com/praduman-supanekar</span>
+      <span>Praduman Supanekar (Pradyumna Supnekar)</span>
+      <span>Handcrafted HTML · Zero frameworks</span>
     </footer>
   </main>
+
+  <script>
+    const root = document.documentElement;
+    const btn = document.getElementById('themeBtn');
+    const saved = localStorage.getItem('theme');
+    if (saved) root.setAttribute('data-theme', saved);
+    const syncBtn = () => {
+      btn.textContent = root.getAttribute('data-theme') === 'ink' ? 'Paper' : 'Ink';
+    };
+    syncBtn();
+    btn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'ink' ? 'paper' : 'ink';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      syncBtn();
+    });
+
+    const clock = document.getElementById('clock');
+    function tick() {
+      const now = new Date();
+      const ist = new Date(now.getTime() + (now.getTimezoneOffset() + 330) * 60000);
+      const hh = String(ist.getHours()).padStart(2, '0');
+      const mm = String(ist.getMinutes()).padStart(2, '0');
+      clock.textContent = `· ${hh}:${mm} IST`;
+    }
+    tick();
+    setInterval(tick, 30000);
+  </script>
 </body>
 </html>
