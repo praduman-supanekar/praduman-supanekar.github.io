@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Praduman Supanekar (Pradyumna Supnekar) — AI & Systems Builder</title>
+  <meta name="description" content="Praduman Supanekar (Pradyumna Supnekar) — AI and systems builder from Karad, Maharashtra, India. Open-source developer of CiteVault, GhostDive, edgeproof, pocket-pdf, and pocket-swarm.">
+  <meta name="author" content="Praduman Supanekar">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://praduman-supanekar.github.io/">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Praduman Supanekar — AI & Systems Builder">
+  <meta property="og:description" content="Open-source AI agents, guardrails, eval engines, and Rust/Python/TypeScript tooling by Praduman Supanekar.">
+  <meta property="og:url" content="https://praduman-supanekar.github.io/">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@praduman_dev">
+  <meta name="twitter:creator" content="@praduman_dev">
+  <meta name="twitter:title" content="Praduman Supanekar — AI & Systems Builder">
+  <meta name="twitter:description" content="Open-source AI agents, guardrails, eval engines, and Rust/Python/TypeScript tooling.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Praduman Supanekar",
+    "alternateName": ["Pradyumna Supnekar", "Pradyumna Pandurang Supnekar", "praduman_dev"],
+    "url": "https://praduman-supanekar.github.io/",
+    "jobTitle": "AI & Systems Software Builder",
+    "description": "Self-taught AI and systems builder from India shipping open-source autonomous agents, citation guardrails, evaluation engines, and lightweight Rust/Python/TypeScript developer tools.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Karad",
+      "addressRegion": "Maharashtra",
+      "addressCountry": "IN"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Government Polytechnic, Karad"
+    },
+    "knowsAbout": [
+      "AI Agents",
+      "LLM Evaluation and Guardrails",
+      "Rust",
+      "Python",
+      "TypeScript",
+      "Systems Engineering",
+      "Open Source Software"
+    ],
+    "sameAs": [
+      "https://github.com/praduman-supanekar",
+      "https://x.com/praduman_dev",
+      "https://www.linkedin.com/in/praduman-supanekar-625a99408"
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0c0c0e;
+      --card: #151519;
+      --border: #27272d;
+      --fg: #f4f4f6;
+      --muted: #9a9aa6;
+      --accent: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      line-height: 1.65;
+      padding: 48px 20px 72px;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: clamp(32px, 6vw, 48px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .lead {
+      font-size: 18px;
+      color: #d2d2db;
+      margin-bottom: 24px;
+      max-width: 640px;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 48px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn:hover { border-color: var(--accent); background: #1e1e24; }
+    .btn.primary { background: var(--accent); color: #0c0c0e; border-color: var(--accent); }
+    .btn.primary:hover { background: #e2e2e8; }
+    h2 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin: 40px 0 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .card:hover { border-color: #555564; transform: translateY(-2px); }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+    .card h3 { font-size: 18px; font-weight: 600; color: var(--accent); }
+    .tag { font-size: 12px; color: var(--muted); font-family: monospace; }
+    .card p { font-size: 14px; color: #bdbdc8; }
+    .about-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      font-size: 15px;
+      color: #c8c8d4;
+    }
+    .about-box p + p { margin-top: 12px; }
+    footer {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="eyebrow">Karad, Maharashtra, India · Open Source Builder</div>
+    <h1>Praduman Supanekar</h1>
+    <p class="lead">
+      AI and systems software builder (also known as <strong>Pradyumna Supnekar</strong>) shipping verifiable open-source tools across autonomous agents, citation guardrails, evaluation engines, and Rust/Python/TypeScript utilities.
+    </p>
+
+    <nav class="links" aria-label="Official Profiles">
+      <a class="btn primary" href="https://github.com/praduman-supanekar" rel="me">GitHub</a>
+      <a class="btn" href="https://x.com/praduman_dev" rel="me">X (@praduman_dev)</a>
+      <a class="btn" href="https://www.linkedin.com/in/praduman-supanekar-625a99408" rel="me">LinkedIn</a>
+    </nav>
+
+    <h2>Selected Open-Source Projects</h2>
+    <section class="grid">
+      <a class="card" href="https://github.com/praduman-supanekar/CiteVault">
+        <div class="card-top"><h3>CiteVault</h3><span class="tag">v1.0.0 · 36/36 tests</span></div>
+        <p>Citation-grounded verification engine with Unicode/Marathi tokenization, source manager API, and CI eval scorecard.</p>
+      </a>
+      <a class="card" href="https://github.com/praduman-supanekar/GhostDive">
+        <div class="card-top"><h3>GhostDive</h3><span class="tag">Rust + Android · 140/140 tests</span></div>
+        <p>Autonomous vision-action agent spanning Android (v5.8.0) and headless Core-Rust desktop automation (v6.0.0).</p>
+      </a>
+      <a class="card" href="https://github.com/praduman-supanekar/edgeproof">
+        <div class="card-top"><h3>edgeproof</h3><span class="tag">Z3 WASM · Verification</span></div>
+        <p>Lightweight formal verification and constraint-checking tooling running directly with Z3 WebAssembly.</p>
+      </a>
+      <a class="card" href="https://github.com/praduman-supanekar/pocket-pdf">
+        <div class="card-top"><h3>pocket-pdf</h3><span class="tag">v5.3.0 · Utility</span></div>
+        <p>Fast, low-footprint PDF processing and document generation utility built for constrained environments.</p>
+      </a>
+      <a class="card" href="https://github.com/praduman-supanekar/pocket-swarm">
+        <div class="card-top"><h3>pocket-swarm</h3><span class="tag">Multi-Agent · Systems</span></div>
+        <p>Compact multi-agent orchestration framework focused on low memory overhead and predictable execution.</p>
+      </a>
+    </section>
+
+    <h2>Background</h2>
+    <section class="about-box">
+      <p>
+        Currently pursuing a Diploma in Mechanical Engineering at <strong>Government Polytechnic, Karad</strong> (2024–2027) while independently building open-source AI infrastructure, evaluation harnesses, and developer tools.
+      </p>
+      <p>
+        I focus on runnable code, automated test suites, and transparent benchmarks—separating headless CI results from real-hardware performance.
+      </p>
+    </section>
+
+    <footer>
+      <span>© 2026 Praduman Supanekar (Pradyumna Supnekar)</span>
+      <span>github.com/praduman-supanekar</span>
+    </footer>
+  </main>
+</body>
+</html>
