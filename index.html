@@ -5,14 +5,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Praduman Supanekar — Systems & AI Builder</title>
-  <meta name="description" content="Praduman Supanekar (Pradyumna Supnekar) — AI and systems builder from Karad, Maharashtra, India. Creator of CiteVault, GhostDive, edgeproof, pocket-pdf, and pocket-swarm.">
+  <meta name="description" content="Praduman Supanekar — AI and systems builder from Karad, Maharashtra, India. Creator of CiteVault, GhostDive, edgeproof, pocket-pdf, and pocket-swarm.">
   <meta name="author" content="Praduman Supanekar">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://praduman-supanekar.github.io/">
 
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Praduman Supanekar — Systems & AI Builder">
-  <meta property="og:description" content="Handcrafted open-source AI agents, citation guardrails, evaluation engines, and Rust/Python/TypeScript tools.">
+  <meta property="og:description" content="Handcrafted open-source AI agents, citation guardrails, evaluation engines, and Rust/Python/TypeScript tools by Praduman Supanekar.">
   <meta property="og:url" content="https://praduman-supanekar.github.io/">
 
   <meta name="twitter:card" content="summary">
@@ -30,7 +30,7 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Praduman Supanekar",
-    "alternateName": ["Pradyumna Supnekar", "Pradyumna Pandurang Supnekar", "praduman_dev"],
+    "alternateName": "praduman_dev",
     "url": "https://praduman-supanekar.github.io/",
     "jobTitle": "AI & Systems Software Builder",
     "description": "Self-taught AI and systems builder from India shipping open-source autonomous agents, citation guardrails, evaluation engines, and lightweight Rust/Python/TypeScript developer tools.",
@@ -69,6 +69,7 @@
       --hairline: rgba(24, 23, 21, 0.13);
       --accent: #b8442a;
       --soft: rgba(24, 23, 21, 0.035);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
     [data-theme="ink"] {
       --bg: #111110;
@@ -80,7 +81,11 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    html {
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      scroll-behavior: smooth;
+    }
 
     body {
       background: var(--bg);
@@ -88,9 +93,37 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 15px;
       line-height: 1.7;
-      transition: background 0.25s ease, color 0.25s ease;
+      transition: background 0.3s ease, color 0.3s ease;
       background-image: radial-gradient(var(--hairline) 0.7px, transparent 0.7px);
       background-size: 28px 28px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle tactile paper grain overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Ultra-thin reading progress hairline */
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 1.5px;
+      width: 100%;
+      background: var(--accent);
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 60;
+      opacity: 0.85;
+      transition: transform 0.08s linear;
     }
 
     .page {
@@ -99,12 +132,23 @@
       padding: 36px 22px 84px;
     }
 
+    /* Gentle staggered entrance */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     /* Top human bar */
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 24px;
+      padding-bottom: 22px;
       margin-bottom: 52px;
       border-bottom: 1px solid var(--hairline);
       font-family: 'JetBrains Mono', monospace;
@@ -127,7 +171,7 @@
     }
     @keyframes pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.35; transform: scale(0.82); }
+      50% { opacity: 0.35; transform: scale(0.8); }
     }
     .theme-btn {
       background: none;
@@ -135,12 +179,13 @@
       color: var(--muted);
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       cursor: pointer;
-      transition: color 0.15s, border-color 0.15s;
+      transition: color 0.18s, border-color 0.18s, transform 0.18s var(--ease);
     }
     .theme-btn:hover { color: var(--ink); border-color: var(--ink); }
+    .theme-btn:active { transform: scale(0.95); }
 
     /* Hero */
     .hero { margin-bottom: 56px; }
@@ -148,62 +193,111 @@
       font-family: 'Instrument Serif', Georgia, serif;
       font-weight: 400;
       font-size: clamp(44px, 9vw, 64px);
-      line-height: 1.02;
+      line-height: 1.04;
       letter-spacing: -0.02em;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
-    .hero h1 em {
+    .name-em {
+      position: relative;
+      display: inline-block;
       font-style: italic;
       color: var(--accent);
     }
+    .ink-underline {
+      position: absolute;
+      left: -2px;
+      bottom: -4px;
+      width: calc(100% + 4px);
+      height: 10px;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .ink-underline path {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      opacity: 0.55;
+      stroke-dasharray: 260;
+      stroke-dashoffset: 260;
+      animation: drawInk 1.15s var(--ease) 0.35s forwards;
+    }
+    @keyframes drawInk {
+      to { stroke-dashoffset: 0; }
+    }
+
     .intro {
       font-size: 16px;
       color: var(--ink);
       opacity: 0.88;
       max-width: 560px;
-      margin-bottom: 26px;
+      margin-bottom: 28px;
     }
     .intro em {
       font-family: 'Instrument Serif', Georgia, serif;
       font-style: italic;
-      font-size: 19px;
+      font-size: 19.5px;
       letter-spacing: 0.01em;
     }
 
-    /* Editorial underline links */
+    /* Animated editorial underline links */
     .social-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 22px;
+      gap: 24px;
       font-size: 14px;
     }
     .social-row a {
+      position: relative;
       color: var(--ink);
       text-decoration: none;
-      border-bottom: 1px solid var(--hairline);
-      padding-bottom: 2px;
-      transition: border-color 0.15s, color 0.15s;
+      padding-bottom: 3px;
+      transition: color 0.18s ease;
     }
-    .social-row a:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+    .social-row a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--hairline);
+      transition: background 0.2s ease, transform 0.25s var(--ease);
     }
+    .social-row a:hover { color: var(--accent); }
+    .social-row a:hover::after { background: var(--accent); transform: scaleX(1.04); }
     .social-row a span {
+      display: inline-block;
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
       color: var(--muted);
       margin-left: 3px;
+      transition: transform 0.2s var(--ease), color 0.2s ease;
     }
+    .social-row a:hover span { transform: translate(2px, -2px); color: var(--accent); }
 
-    /* Section labels */
+    /* Section labels with scroll-drawn hairline */
     .sec-head {
+      position: relative;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       margin: 56px 0 18px;
       padding-bottom: 10px;
-      border-bottom: 1px solid var(--hairline);
     }
+    .sec-head::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: var(--hairline);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.85s var(--ease);
+    }
+    .sec-head.in::after { transform: scaleX(1); }
     .sec-head h2 {
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
@@ -218,30 +312,37 @@
       color: var(--muted);
     }
 
-    /* Handcrafted Index Ledger (no generic cards) */
+    /* Handcrafted Index Ledger */
     .ledger { list-style: none; }
-    .ledger:hover .row { opacity: 0.48; }
-    .ledger .row:hover { opacity: 1; }
+    @media (hover: hover) {
+      .ledger:hover .row { opacity: 0.45; }
+      .ledger .row:hover { opacity: 1; }
+    }
 
     .row {
       border-bottom: 1px solid var(--hairline);
-      transition: opacity 0.2s ease, background 0.2s ease;
+      transition: opacity 0.22s ease;
     }
     .row a {
       display: grid;
       grid-template-columns: 34px 1fr auto;
       gap: 12px;
-      padding: 18px 6px;
+      padding: 18px 8px;
       text-decoration: none;
       color: inherit;
       align-items: baseline;
+      border-radius: 4px;
+      transition: background 0.22s ease, transform 0.25s var(--ease);
     }
-    .row a:hover { background: var(--soft); }
+    .row a:hover { background: var(--soft); transform: translateX(3px); }
+    .row a:active { background: var(--soft); }
     .num {
       font-family: 'JetBrains Mono', monospace;
       font-size: 11.5px;
       color: var(--muted);
+      transition: color 0.2s ease;
     }
+    .row a:hover .num { color: var(--accent); }
     .proj-title {
       font-family: 'Instrument Serif', Georgia, serif;
       font-size: 25px;
@@ -266,11 +367,11 @@
       display: inline-block;
       margin-left: 6px;
       color: var(--accent);
-      transition: transform 0.18s ease;
+      transition: transform 0.2s var(--ease);
     }
-    .row a:hover .arrow { transform: translate(2px, -2px); }
+    .row a:hover .arrow { transform: translate(3px, -3px); }
 
-    /* Now / Notes prose */
+    /* Now prose */
     .prose {
       font-size: 15px;
       color: var(--ink);
@@ -293,6 +394,7 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 11.5px;
@@ -302,14 +404,24 @@
     @media (max-width: 540px) {
       .page { padding: 24px 18px 64px; }
       .topbar { margin-bottom: 36px; }
-      .row a { grid-template-columns: 26px 1fr; gap: 6px 10px; }
+      .row a { grid-template-columns: 26px 1fr; gap: 6px 10px; padding: 16px 4px; }
+      .row a:hover { transform: none; }
       .meta { grid-column: 2; text-align: left; margin-top: 4px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .sec-head::after { transform: scaleX(1); transition: none; }
+      .ink-underline path { stroke-dashoffset: 0; animation: none; }
+      .dot { animation: none; }
     }
   </style>
 </head>
 <body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
   <main class="page">
-    <header class="topbar">
+    <header class="topbar reveal">
       <div class="loc">
         <span class="dot" aria-hidden="true"></span>
         <span>Karad, IN · 17.28°N</span>
@@ -319,24 +431,26 @@
     </header>
 
     <section class="hero">
-      <h1>Praduman <em>Supanekar</em></h1>
-      <p class="intro">
-        I build small, verifiable open-source systems—<em>AI agents, citation guardrails, and Rust/Python tools</em>—and share what actually runs, breaks, or passes tests. Also written as <strong>Pradyumna Supnekar</strong>.
+      <h1 class="reveal">
+        Praduman <span class="name-em">Supanekar<svg class="ink-underline" viewBox="0 0 220 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8.5 Q 65 2.5, 130 6.8 T 218 5.2" /></svg></span>
+      </h1>
+      <p class="intro reveal">
+        I build small, verifiable open-source systems—<em>AI agents, citation guardrails, and Rust/Python tools</em>—and share what actually runs, breaks, or passes tests.
       </p>
-      <nav class="social-row" aria-label="Links">
+      <nav class="social-row reveal" aria-label="Links">
         <a href="https://github.com/praduman-supanekar" rel="me">GitHub <span>↗</span></a>
         <a href="https://x.com/praduman_dev" rel="me">X / @praduman_dev <span>↗</span></a>
         <a href="https://www.linkedin.com/in/praduman-supanekar-625a99408" rel="me">LinkedIn <span>↗</span></a>
       </nav>
     </section>
 
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <h2>Selected Work</h2>
       <span>2025 — 2026</span>
     </div>
 
     <ul class="ledger">
-      <li class="row">
+      <li class="row reveal">
         <a href="https://github.com/praduman-supanekar/CiteVault">
           <span class="num">01</span>
           <div>
@@ -346,7 +460,7 @@
           <span class="meta">v1.0.0 · 36/36 tests<span class="arrow">↗</span></span>
         </a>
       </li>
-      <li class="row">
+      <li class="row reveal">
         <a href="https://github.com/praduman-supanekar/GhostDive">
           <span class="num">02</span>
           <div>
@@ -356,7 +470,7 @@
           <span class="meta">Rust + Android · 140/140<span class="arrow">↗</span></span>
         </a>
       </li>
-      <li class="row">
+      <li class="row reveal">
         <a href="https://github.com/praduman-supanekar/edgeproof">
           <span class="num">03</span>
           <div>
@@ -366,7 +480,7 @@
           <span class="meta">Z3 WASM<span class="arrow">↗</span></span>
         </a>
       </li>
-      <li class="row">
+      <li class="row reveal">
         <a href="https://github.com/praduman-supanekar/pocket-pdf">
           <span class="num">04</span>
           <div>
@@ -376,7 +490,7 @@
           <span class="meta">v5.3.0<span class="arrow">↗</span></span>
         </a>
       </li>
-      <li class="row">
+      <li class="row reveal">
         <a href="https://github.com/praduman-supanekar/pocket-swarm">
           <span class="num">05</span>
           <div>
@@ -388,12 +502,12 @@
       </li>
     </ul>
 
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <h2>Now</h2>
       <span>Dec 2026</span>
     </div>
 
-    <section class="prose">
+    <section class="prose reveal">
       <p>
         <span class="note-tag">01.</span>
         Studying Mechanical Engineering at <strong>Government Polytechnic, Karad</strong> (2024–2027) by day, and shipping open-source AI infrastructure and evaluation tooling in the evenings.
@@ -404,8 +518,8 @@
       </p>
     </section>
 
-    <footer>
-      <span>Praduman Supanekar (Pradyumna Supnekar)</span>
+    <footer class="reveal">
+      <span>Praduman Supanekar</span>
       <span>Handcrafted HTML · Zero frameworks</span>
     </footer>
   </main>
@@ -436,6 +550,29 @@
     }
     tick();
     setInterval(tick, 30000);
+
+    // Subtle scroll & entrance reveals
+    const els = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    els.forEach((el, i) => {
+      if (i < 5) el.style.transitionDelay = `${i * 65}ms`;
+      io.observe(el);
+    });
+
+    // Reading progress hairline
+    const bar = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+      bar.style.transform = `scaleX(${pct})`;
+    }, { passive: true });
   </script>
 </body>
 </html>
